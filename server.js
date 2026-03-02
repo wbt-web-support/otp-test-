@@ -8,7 +8,10 @@ const squarePaymentRouter = require('./square-payment');
 require('dotenv').config();
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8080;
+
+// Trust proxy (required when behind a reverse proxy/load balancer for rate limiting)
+app.set('trust proxy', true);
 
 app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, 'public')));
