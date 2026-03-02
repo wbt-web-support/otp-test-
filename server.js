@@ -15,6 +15,16 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(cors()); 
 app.use('/payment', squarePaymentRouter);
 
+// Simple health check for hosting provider (e.g. https://otp1.webuildapi.com/health)
+app.get('/health', (req, res) => {
+    res.json({
+        status: 'ok',
+        service: 'otp-server',
+        paymentConfigured: !!process.env.SQUARE_ACCESS_TOKEN,
+        environment: process.env.SQUARE_ENVIRONMENT || 'sandbox',
+    });
+});
+
 // Rate limiter middleware
 const limiter = rateLimit({
     windowMs: 24 * 60 * 60 * 1000, // 15 minutes
