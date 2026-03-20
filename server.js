@@ -884,6 +884,11 @@ app.post("/phone-verification/send-otp", limiter, (req, res) => {
       authToken = process.env.electrician_AUTH_TOKEN;
       verifyServiceSid = process.env.electrician_VERIFY_SERVICE_ID;
       break;
+    case "Nicholson":
+        accountSid = process.env.Nicholson_ACCOUNT_SID;
+        authToken = process.env.Nicholson_AUTH_TOKEN;
+        verifyServiceSid = process.env.Nicholson_VERIFY_SERVICE_ID;
+        break;
     default:
       accountSid = "";
   }
@@ -1753,6 +1758,11 @@ app.post("/phone-verification/verify-otp", (req, res) => {
       authToken = process.env.electrician_AUTH_TOKEN;
       verifyServiceSid = process.env.electrician_VERIFY_SERVICE_ID;
       break;
+    case "Nicholson":
+        accountSid = process.env.Nicholson_ACCOUNT_SID;
+        authToken = process.env.Nicholson_AUTH_TOKEN;
+        verifyServiceSid = process.env.Nicholson_VERIFY_SERVICE_ID;
+        break;
     default:
       accountSid = "";
   }
